@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf",
-      "source": {
-        "revision": "e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
-        "path": "README.md",
-        "sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the sentence proposing distinct pair sums after the sum-free set question.",
-        "prior_credit": "Paul Erdős posed the restricted question. The Formal Conjectures Authors recorded a variant assuming only the Sidon condition."
-      },
       "reading": {
         "en": {
           "statement": "Given a sum-free Sidon set $S\\subseteq\\mathbb{R}$, must there be a set $A\\subseteq\\mathbb{R}\\setminus S$ of cardinality $|\\mathbb{R}|$ such that $A+A\\subseteq\\mathbb{R}\\setminus S$?",
@@ -35,7 +23,43 @@
           "title": "无和 Sidon 实数集的补集能否容纳连续统大的集合及其和集（Erdős 第 949 题）",
           "value": "把 Erdős 的无和 Sidon 集子问写成可验证的命题，明确要求的基数和两两和避开原集合的条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许 S 为空、有限或无限。无和与和集都包含相同加数的情形，Sidon 将交换视为同一无序对并保留重数。",
+        "correspondence": {
+          "conclusion": "存在一个实数集合 A，其自身和全部二元和都避开 S，且 A 的子类型恰有连续统基数。",
+          "correspondence": "冻结目标把 S 的两个性质写成两个蕴涵的前件。一个存在量词绑定 A，三个合取依次写出补集包含、基数等式和逐对的避开条件。",
+          "definitions": "无和排除 S 内的 x+y=z。Sidon 要求等和的两个加数对按同序或交换相等。和集包括见证集合的所有二元和。",
+          "hypotheses": "任取实数集合 S，要求无和与 Sidon 性同时成立。二元和允许相同加数，原刊和冻结目标均容许任意实数子集。",
+          "reviewer": "site-review-XpCHgm_9GINtEuvyt5h6ok6_UhfszXFsSs4T1ATn6ek",
+          "scope": "第 57 页用主问可能为否引出 Sidon 限制，本站独立判断限制问本身。固定上游单凭 Sidon 性给出同一个存在性结论。",
+          "source_statement": "1977 年 Springer 版第 6 节印本第 57 页先问无和实数集的补集能否容纳一个连续统大的集合及其全部二元和，紧接着建议假设原集合的两两和互异。"
+        },
+        "dependencies": "目标依赖 Mathlib 的实数、集合和基数。对照的上游证明用固定的 IsSidon 定义、点态和集展开、Zorn 引理及实数基数运算。",
+        "domains": "S 和 A 都是通常实数加法群中的任意子集。补集相对于实数全集，基数对 A 的子类型取值。",
+        "evidence": {
+          "audit_sha256": "ac60e1b44a83dc11650e4f462bc368891c2ef914761dfc7c84914c34951dfea4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b936c554f6f003c7d3c61ec1e15b7b52ba397827f16df090be91c45f83ac514"
+        },
+        "nonvacuity": "S={1,3} 具有三个互异的无序对和值 2、4、6，都在 S 外。取全体负实数为 A 可同时满足本题的三个见证条件。",
+        "preparer": "site-publication-e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
+        "reviewer": "site-review-XpCHgm_9GINtEuvyt5h6ok6_UhfszXFsSs4T1ATn6ek",
+        "source_sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9",
+        "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the sentence proposing distinct pair sums after the sum-free set question.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the restricted question. The Formal Conjectures Authors recorded a variant assuming only the Sidon condition.",
+        "revision": "e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
+        "sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9"
+      },
+      "state": "ready",
+      "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf"
     }
   }
 }
