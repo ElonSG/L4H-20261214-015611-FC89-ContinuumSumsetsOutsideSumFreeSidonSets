@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015611-FC89-ContinuumSumsetsOutsideSumFreeSidonSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf",
+      "source": {
+        "revision": "6c2b7d55763134862e2dd6734f8ca558e58b4c18",
+        "path": "README.md",
+        "sha256": "c531214676473a4198398af4fc9b7729026fc49a32617a9fa28da87106a0e244",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the sentence proposing distinct pair sums after the sum-free set question.",
+        "prior_credit": "Paul Erdős posed the restricted question. The Formal Conjectures Authors recorded a variant assuming only the Sidon condition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Given a sum-free Sidon set $S\\subseteq\\mathbb{R}$, must there be a set $A\\subseteq\\mathbb{R}\\setminus S$ of cardinality $|\\mathbb{R}|$ such that $A+A\\subseteq\\mathbb{R}\\setminus S$?",
+          "title": "A continuum-sized set and its sumset outside a sum-free Sidon set of reals (Erdős Problem 949)",
+          "value": "The target makes Erdős’s restriction to sum-free Sidon sets precise and specifies the required cardinality and avoidance of pair sums."
+        },
+        "zh": {
+          "statement": "给定无和 Sidon 集 $S\\subseteq\\mathbb{R}$，是否一定存在基数为 $|\\mathbb{R}|$ 的集合 $A\\subseteq\\mathbb{R}\\setminus S$，使得 $A+A\\subseteq\\mathbb{R}\\setminus S$？",
+          "title": "无和 Sidon 实数集的补集能否容纳连续统大的集合及其和集（Erdős 第 949 题）",
+          "value": "把 Erdős 的无和 Sidon 集子问写成可验证的命题，明确要求的基数和两两和避开原集合的条件。"
+        }
+      }
+    }
+  }
 }
