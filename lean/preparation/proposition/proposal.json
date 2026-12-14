@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given a sum-free Sidon set $S\\subseteq\\mathbb{R}$",
+      "id": "real-universal",
+      "lean_fragment": "∀ S : Set ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ is sum-free if $x+y\\notin S$ for every $x,y\\in S$.",
+      "id": "sum-free",
+      "lean_fragment": "(∀ a ∈ S, ∀ b ∈ S, a + b ∉ S) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sidon 条件要求，如果 $a,b,c,d\\in S$ 且 $a+b=c+d$，那么 $a=c$ 且 $b=d$，或者 $a=d$ 且 $b=c$。这里也允许加数相同。",
+      "id": "sidon",
+      "lean_fragment": "(∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n    a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there be a set $A\\subseteq\\mathbb{R}\\setminus S$",
+      "id": "witness-complement",
+      "lean_fragment": "∃ A : Set ℝ, A ⊆ Sᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "基数为 $|\\mathbb{R}|$ 的集合",
+      "id": "continuum-cardinality",
+      "lean_fragment": "Cardinal.mk ↥A = Cardinal.continuum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得 $A+A\\subseteq\\mathbb{R}\\setminus S$？",
+      "id": "pair-sums",
+      "lean_fragment": "∀ a ∈ A, ∀ b ∈ A, a + b ∉ S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the restricted question precise. It quantifies over real sets that are both sum-free and Sidon and requires a single witness of continuum cardinality whose elements and pair sums all avoid the given set.",
+      "credit": "Paul Erdős posed the original question and suggested the Sidon restriction in 1977. AlphaProof found a positive proof for all real Sidon sets. Yael Dillies published the argument in January 2026 and linked the Lean formalization in Formal Conjectures.",
+      "motivation": "Erdős asked whether the complement of a sum-free set of reals always contains a continuum-sized set together with all its pair sums. He suggested imposing uniqueness of pair sums on the forbidden set. That restriction connects the existence question to the additive structure of Sidon sets.",
+      "statement": "Given a sum-free Sidon set $S\\subseteq\\mathbb{R}$, must there be a set $A\\subseteq\\mathbb{R}\\setminus S$ of cardinality $|\\mathbb{R}|$ such that $A+A\\subseteq\\mathbb{R}\\setminus S$?",
+      "title": "A continuum-sized set and its sumset outside a sum-free Sidon set of reals (Erdős Problem 949)"
+    },
+    "zh": {
+      "contribution": "本站把这个限制问写成一个闭合命题。每个同时无和且满足 Sidon 条件的实数集都应有同一个连续统大小的见证，使其元素和所有两两和都在原集合之外。",
+      "credit": "Paul Erdős 于 1977 年提出原问题并建议加上 Sidon 条件。AlphaProof 找到了对全体实数 Sidon 集成立的肯定性证明。Yael Dillies 于 2026 年 1 月公开说明并链接了 Formal Conjectures 中的 Lean 形式化。",
+      "motivation": "Erdős 问无和实数集的补集能否容纳一个连续统大小的集合及其所有两两和，并建议对原集合加上两两和唯一的条件。这一限制把补集中的存在性问题与 Sidon 集的加法结构联系起来。",
+      "statement": "给定无和 Sidon 集 $S\\subseteq\\mathbb{R}$，是否一定存在基数为 $|\\mathbb{R}|$ 的集合 $A\\subseteq\\mathbb{R}\\setminus S$，使得 $A+A\\subseteq\\mathbb{R}\\setminus S$？",
+      "title": "无和 Sidon 实数集的补集能否容纳连续统大的集合及其和集（Erdős 第 949 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-015611-FC89-ContinuumSumsetsOutsideSumFreeSidonSets",
+  "review_scope": {
+    "boundary_cases": "允许 S 为空、有限或无限。无和与和集都包含相同加数的情形，Sidon 将交换视为同一无序对并保留重数。",
+    "correspondence": {
+      "conclusion": "存在一个实数集合 A，其自身和全部二元和都避开 S，且 A 的子类型恰有连续统基数。",
+      "correspondence": "冻结目标把 S 的两个性质写成两个蕴涵的前件。一个存在量词绑定 A，三个合取依次写出补集包含、基数等式和逐对的避开条件。",
+      "definitions": "无和排除 S 内的 x+y=z。Sidon 要求等和的两个加数对按同序或交换相等。和集包括见证集合的所有二元和。",
+      "hypotheses": "任取实数集合 S，要求无和与 Sidon 性同时成立。二元和允许相同加数，原刊和冻结目标均容许任意实数子集。",
+      "reviewer": "site-review-XpCHgm_9GINtEuvyt5h6ok6_UhfszXFsSs4T1ATn6ek",
+      "scope": "第 57 页用主问可能为否引出 Sidon 限制，本站独立判断限制问本身。固定上游单凭 Sidon 性给出同一个存在性结论。",
+      "source_statement": "1977 年 Springer 版第 6 节印本第 57 页先问无和实数集的补集能否容纳一个连续统大的集合及其全部二元和，紧接着建议假设原集合的两两和互异。"
+    },
+    "dependencies": "目标依赖 Mathlib 的实数、集合和基数。对照的上游证明用固定的 IsSidon 定义、点态和集展开、Zorn 引理及实数基数运算。",
+    "domains": "S 和 A 都是通常实数加法群中的任意子集。补集相对于实数全集，基数对 A 的子类型取值。",
+    "nonvacuity": "S={1,3} 具有三个互异的无序对和值 2、4、6，都在 S 外。取全体负实数为 A 可同时满足本题的三个见证条件。",
+    "preparer": "site-publication-e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
+    "reviewer": "site-review-XpCHgm_9GINtEuvyt5h6ok6_UhfszXFsSs4T1ATn6ek",
+    "source_sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9",
+    "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Problems and results on combinatorial number theory III, in Number Theory Day, Lecture Notes in Mathematics 626, Springer, 1977, pp. 43–72. Section 6, p. 57, the sentence proposing distinct pair sums after the sum-free set question.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the restricted question. The Formal Conjectures Authors recorded a variant assuming only the Sidon condition.",
+    "revision": "e38b2c709ece59b2f2fcaa96a002c8c6787139e0",
+    "sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9"
+  },
+  "source_digest": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9",
+  "sources": {
+    "README.md": {
+      "sha256": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ S : Set ℝ,\n  (∀ a ∈ S, ∀ b ∈ S, a + b ∉ S) →\n  (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n    a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)) →\n  ∃ A : Set ℝ, A ⊆ Sᶜ ∧ Cardinal.mk ↥A = Cardinal.continuum ∧\n    ∀ a ∈ A, ∀ b ∈ A, a + b ∉ S\n)\n",
+    "state": "preparing",
+    "target_digest": "7441493f538a7060fe180b8c54d19c7a4b9e0d0421847d9a90d5f34cdab647cf"
+  },
+  "target_id": "proposition"
+}

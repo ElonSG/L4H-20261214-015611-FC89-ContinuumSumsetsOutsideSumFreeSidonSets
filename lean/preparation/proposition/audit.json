@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S 可以为空、有限、无限或具有连续统基数。原文范围也允许任意符号的实数和任意子集。",
+      "clause": "real-universal",
+      "conclusion": "每个符合两条件的 S 都有一个连续统大的补集子集，其全部两两和也属于同一补集。",
+      "definitions": "S 的类型是 Set ℝ，所取补集与各次加法均以全体实数和通常的实数加法为准。",
+      "dependencies": "实数、集合和成员关系由 Mathlib 给出。量化范围由类型确定，对 S 无额外结构要求。",
+      "hypotheses": "无和和 Sidon 两个蕴涵限制同一个 S。印本用主问可能为否来引出附加条件，当前子问直接以这两个集合性质为前件。",
+      "nonvacuity": "S 取单点集合 {1} 已满足两个前件，说明全称命题覆盖非空集合的实际实例。",
+      "quantifiers": "最外层对每个实数子集 S 全称量化，随后才检查前件并选择见证，因此见证允许依赖 S。",
+      "scope_and_credit": "Paul Erdős 在 1977 年印本第 57 页先写无和主问，再提出对两两和加限制。本站这条登记承接后一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 和 b 可以相同，故 a∈S 时也要求 2a 在 S 外。若 0∈S，取 a=b=0 就违反前件。",
+      "clause": "sum-free",
+      "conclusion": "该前件将存在性结论限制到无和的 S。目标要求见证的二元和属于 S 的补集，允许这些和落在补集的任意位置。",
+      "definitions": "无和即 S 内没有 x+y=z 的三元组。由于 z 已由二元和唯一确定，用和不属于 S 写出等价条件。",
+      "dependencies": "只使用实数加法和集合成员关系。消去 z 所需的等式直接来自取 z 为 a+b。",
+      "hypotheses": "该前件独立于下一行的 Sidon 前件。Sidon 只约束相等的两组二元和，原刊子问在无和语境中再加此条件。",
+      "nonvacuity": "集合 {1,3} 的可能和是 2、4、6，三者均在此集合外，所以该条件有非空且非单点的输入。",
+      "quantifiers": "对 S 的每个 a 和每个 b 都检查和。若和属于 S，便可令原刊方程中的 z 取该和。",
+      "scope_and_credit": "排除 x+y=z 来自 Erdős 第 57 页的主问。后来的 Sidon 定理只需 Sidon，其中这个前件可以不参与证法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一对的交换属于同一个和。若 2a=c+d，条件迫使 a=c=d，因此对角和也参与比较。",
+      "clause": "sidon",
+      "conclusion": "Sidon 条件是输入前件，满足它和无和前件的 S 才须给出连续统大的补集见证。",
+      "definitions": "Lean 枚举原顺序相等和交换顺序相等，等价于加数无序对连同其重数一致。",
+      "dependencies": "固定上游 Basic.lean 第 68–69 行给出完全相同的析取。本站直接展开实数等式与合取，目标只导入 Mathlib。",
+      "hypotheses": "第 57 页所说两两和均互异须按加法交换律理解。固定 IsSidon 声明把两个和的变量交错绑定，重排全称量词即可得到此写法。",
+      "nonvacuity": "{1,3} 的无序加数对含两个对角和，给出 2、4、6 三个不同的和值，同时满足无和条件。",
+      "quantifiers": "四个变量在同一 S 内逐个全称量化。对给定的四个成员，等和时才要求两种配对之一。",
+      "scope_and_credit": "Erdős 的附加条件是第 57 页的来源。Formal Conjectures 收录的正向定理使用同一个 Sidon 定义，并把充分条件放宽到只要求 Sidon。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 S 为空，补集为实数全集。一般允许 A 取整个补集，只要它同时满足基数和两两和条件。",
+      "clause": "witness-complement",
+      "conclusion": "同一个见证必须本身避开 S，具有连续统基数，并且任意两个元素之和避开 S。",
+      "definitions": "Sᶜ 是 S 在实数全集中的补集。A ⊆ Sᶜ 等价于对 A 的每个 a 有 a∉S。",
+      "dependencies": "Lean 由 A 与 S 的类型确定补集的全集，集合包含展开为逐元素蕴涵。",
+      "hypotheses": "A 在 S 的两个前件之后引入，可随 S 改变。A 的成员条件和它的和的成员条件分别陈述。",
+      "nonvacuity": "以 S={1,3} 代入时，全体负实数构成补集子集。这一选择还满足和的排除及基数条件。",
+      "quantifiers": "两个前件成立后，存在量词选择一个实数集合 A，后面三项合取都约束这个 A。",
+      "scope_and_credit": "原刊分别要求见证在补集内和所有和在补集内。固定上游定理复用同一补集包含条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A 为空、有限或可数时不满足该基数等式。此表述在连续统取任意允许的基数时都用同一等式。",
+      "clause": "continuum-cardinality",
+      "conclusion": "见证的基数严格等于连续统。因 A 是实数子集，这也给出了该见证在实数域内能达到的最大基数。",
+      "definitions": "Cardinal.mk ↥A 计数的是由 A 的元素组成的子类型，Cardinal.continuum 是实数类型的基数。",
+      "dependencies": "Mathlib 的 Cardinal.mk_real 给出实数类型的基数等于连续统，固定上游证明也用这一恒等式。",
+      "hypotheses": "等式在存在量词后的合取中。S 的允许基数从空集一直到实数子集的最大可能基数。",
+      "nonvacuity": "当 S=∅ 时可取 A=ℝ。全体负实数也有同样的基数，可用于非空示例 S={1,3}。",
+      "quantifiers": "等式作用于同一个存在量词绑定的 A。每个满足前件的 S 都有各自的连续统大见证，S 的基数可在实数子集的范围内任取。",
+      "scope_and_credit": "Erdős 印本在该问使用 power c，并在同页把 c 关联到连续统。两种题面以实数基数明确这一尺度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量词允许 a=b，所以 2a 必须在 S 外。该式只约束二元和，可有多个加数对给出同一和值。",
+      "clause": "pair-sums",
+      "conclusion": "要求 a+b∉S，故与 A ⊆ Sᶜ 一起给出两项避开条件。上游正向声明给出了同时满足两项条件及基数要求的 A。",
+      "definitions": "A+A 由 A 的一切二元和构成，集合包含等价于每一个这样的和均在补集。这里使用的二元和正是原刊的带两个下标的和。",
+      "dependencies": "固定上游在第 49 行用 Set.add_subset_iff 把点态和集的包含改写为逐对条件，再以补集成员关系读作 a+b∉S。",
+      "hypotheses": "a 与 b 都是见证 A 的元素。有关 S 的无和、Sidon 性是外层前件，仍在这一子句的语境中有效。",
+      "nonvacuity": "例如 S={1,3} 时，全体负实数的二元和依然是负实数，因此包括对角和在内都避开 S。",
+      "quantifiers": "对同一个见证 A 的 a、b 分别全称量化。否证整个目标时，一个合格 S 必须排除所有满足补集和基数条件的 A。",
+      "scope_and_credit": "Erdős 问的是两项避开和连续统大小。AlphaProof 找到的正向结果由 Yael Dillies 公开说明，Formal Conjectures 的固定声明覆盖本站此子句。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b936c554f6f003c7d3c61ec1e15b7b52ba397827f16df090be91c45f83ac514",
+  "repository": "lean4human/L4H-20261214-015611-FC89-ContinuumSumsetsOutsideSumFreeSidonSets",
+  "reviewer_operation": "site-review-XpCHgm_9GINtEuvyt5h6ok6_UhfszXFsSs4T1ATn6ek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "以 1977 年《Number Theory Day》印本第 57 页为准，先读无和主问，再读紧接的两两和互异建议。按实数加法交换律，后者表示无序加数对的和值唯一，包含重复加数。冻结目标保留无和前件，分别保留同一见证的补集包含、连续统基数以及和集包含。P 成立给出该限制问的肯定答案。按经典逻辑，否证 P 则给出一个同时无和且为 Sidon 的实数集合 S，使每个连续统大的补集子集 A 都含有某对元素的和落入 S。固定上游给出正向证明，仅需 Sidon 性。其小基数分支还覆盖 |S| 小于连续统的一般实数集合，连续统分支依赖 Sidon 性，所以该成果只部分触及无 Sidon 限制的主问。原刊这一版保留提问，后来的肯定解由第 4 版引文单独登记。",
+  "source_digest": "ee0762f37f43598203f1efbe38797473e7b4e6a38b7ce75b2dc09fa53d3a83c9",
+  "target_id": "proposition"
+}
